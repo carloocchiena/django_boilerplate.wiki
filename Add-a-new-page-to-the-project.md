@@ -3,7 +3,6 @@
 3. Create a new function or class in order to render the page in `views.py` file. 
 
 ```python
-
 # landing_page\one_page\views.py
 
 # simplest way to use a class-based view:
@@ -21,3 +20,21 @@ class MyNewPage(TemplateView):
 def my_new_page(request):
     return render(request, "landing_page/my_new_page.html.html")
 
+4. Add the url into the application's `url.py` file:
+
+```python
+# landing_page\one_page\urls.py
+
+from django.urls import path
+from . import views
+
+app_name = 'one_page'
+
+urlpatterns = [
+    path('', views.HomePage.as_view(), name='home_page'),
+    path('about/', views.AboutPage.as_view(), name='about_page'),
+    path('new_page/', views.MyNewPage.as_view(), name='new_page'), # using class-based views
+    path('new_page_func/', views.my_new_page(), name='new_page_func') # using function-based views
+]
+```
+4. Save and run
