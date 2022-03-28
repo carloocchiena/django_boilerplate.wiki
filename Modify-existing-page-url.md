@@ -14,6 +14,6 @@ urlpatterns = [
     path('about_new_url/', views.AboutPage.as_view(), name='about_page'),
 ]
 ```
+3.Modify urls endpoint if any in the `<href>` and `{% url %}` of your project
 
-
-3. Save and run
+4. Save and run
