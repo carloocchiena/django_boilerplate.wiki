@@ -19,6 +19,7 @@ class MyNewPage(TemplateView):
 
 def my_new_page(request):
     return render(request, "landing_page/my_new_page.html.html")
+```
 
 4. Add the url into the application's `url.py` file:
 
